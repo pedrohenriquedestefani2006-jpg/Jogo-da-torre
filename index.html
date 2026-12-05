@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Jogo da Torre — Edição Sombria v16</title><style>
+:root{color-scheme:dark;--bg:#0c0a12;--pn:#171322;--tx:#e8e2f0;--mu:#8f86a3;--ac:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:Georgia,serif;padding:10px;max-width:980px;font-size:14px}
+h1{font-size:20px;text-align:center;letter-spacing:2px;margin:4px 0}h2{font-size:15px;margin:0 0 6px;color:#e0b030}
+.p{background:var(--pn);border:1px solid #2a2338;border-radius:10px;padding:10px;margin:8px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:6px 0}
+button,select,input{background:#2a1418;color:var(--tx);border:1px solid var(--ac);border-radius:8px;padding:8px;font:inherit}button{cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}small{display:block;color:var(--mu)}
+.mo{font-size:24px;color:#e0b030;text-align:center}.c{text-align:center;color:var(--mu)}
+.bar{height:10px;background:#0c0a12;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.bar.g i{background:#3fa05a}
+.u.dead{opacity:.35}#sc{display:block;margin:6px auto;width:100%;max-width:640px;image-rendering:pixelated;background:#0f0b18;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.card,.ix{border:4px solid var(--b);border-radius:12px;background:linear-gradient(#1b1626,#110e19);padding:8px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.card.a{border-image:linear-gradient(135deg,#f33,#fc3,#3f6,#39f,#c3f) 1}
+.card h3{margin:0;font-size:13px}.art{height:40px;border-radius:6px;background:radial-gradient(circle,var(--b) 0,#0c0a12 80%);opacity:.8}
+.rr{color:var(--b);font-size:11px}.ab{border-top:1px solid #2a2338;padding-top:4px;min-height:38px;color:#cfc6e0}
+.card.dv{border-color:#000;box-shadow:0 0 0 2px #6b6b7b,0 0 14px #fff4}.card.dv .rr{color:#bbb}
+.bt{display:flex;gap:4px}.bt button{flex:1;padding:5px;font-size:11px}.ix{padding:4px 6px;border-width:2px}.ix.off{opacity:.3}
+#info{position:fixed;top:8px;right:8px;z-index:9;width:36px;height:36px;border-radius:50%;padding:0;font-weight:bold;font-size:20px}#md{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:14px}#md>div{background:var(--pn);border:1px solid var(--ac);border-radius:12px;max-width:520px;max-height:85vh;overflow:auto;padding:14px;width:100%}.nt{display:flex;gap:4px}.nt button{padding:4px 8px;font-size:12px}
+
+
+/* V15 — remodelagem visual responsiva */
+:root{color-scheme:dark;--bg:#080711;--pn:#111020;--tx:#f1efff;--mu:#aaa5c4;--ac:#9b5cff;--line:#343052;--gold:#f1c96b;--violet:#a855f7;--cyan:#66d9ff}
+body{max-width:1180px;padding:clamp(10px,2.5vw,26px);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% -15%,#33205c 0%,#100d20 42%,#070711 100%);font-size:14px;line-height:1.45}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:linear-gradient(120deg,transparent 48%,#7c3aed18 49%,transparent 51%),radial-gradient(#a78bfa22 .7px,transparent .7px);background-size:100% 100%,18px 18px}
+h1{font-size:clamp(23px,4vw,36px);font-weight:900;letter-spacing:.12em;text-shadow:0 0 18px #a855f799,0 3px 0 #170d2c;margin:10px 0 18px}
+h1 small{color:#bba8f5!important;letter-spacing:.08em}
+h2{font-size:15px;color:#d7c3ff;letter-spacing:.045em;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.p{position:relative;background:linear-gradient(145deg,#19162bF2,#100f1dF5 72%);border:1px solid #4b3b70;border-radius:16px;padding:clamp(12px,2vw,18px);margin:12px 0;box-shadow:0 12px 30px #0007,inset 0 1px #ffffff0a;overflow:hidden}
+.p:after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(#d8b4fe,#7c3aed,transparent);opacity:.8}
+button,select,input{background:linear-gradient(145deg,#302448,#1b1830);color:var(--tx);border:1px solid #7054a0;border-radius:10px;padding:10px 12px;font:inherit;transition:transform .16s,border-color .16s,filter .16s;box-shadow:0 3px 10px #0003}
+button{font-weight:650}button:hover:not(:disabled){transform:translateY(-1px);border-color:#c4a3ff;filter:brightness(1.15)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.38;filter:saturate(.4)}
+.row{gap:9px;margin:8px 0}.row button{min-height:48px}.row small{font-weight:450;margin-top:3px}
+small{color:#aaa5c4}.mo{font-size:clamp(25px,5vw,38px);font-weight:900;color:#f6d98a;text-shadow:0 0 18px #e9a83c66}.c{text-align:center;color:#bdb6d6}
+#lg{font-weight:650;color:#f4d78b!important;padding:4px 0}#info{position:fixed;top:12px;right:12px;z-index:20;width:42px;height:42px;border-radius:50%;padding:0;font-weight:900;font-size:20px;background:linear-gradient(145deg,#9b5cff,#51249b);border:1px solid #d8b4fe;box-shadow:0 0 20px #9333ea77}
+.bar{height:11px;background:#080711;border:1px solid #38304e;border-radius:20px;overflow:hidden}.bar i{background:linear-gradient(90deg,#8b5cf6,#d8b4fe);box-shadow:0 0 12px #a855f7}.bar.g i{background:linear-gradient(90deg,#16a36a,#6ee7b7)}
+#sc{display:block;margin:12px auto;width:100%;max-width:900px;height:auto;aspect-ratio:160/72;image-rendering:auto;background:#090817;border:1px solid #5b4385;border-radius:14px;box-shadow:0 0 30px #6d28d944,inset 0 0 20px #000}
+#bt{background:#0c0b18a8;border:1px solid #33294e;border-radius:12px;padding:10px;margin-top:8px}#bs{margin-top:10px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:13px}
+.card,.ix{position:relative;border:1px solid var(--b);border-radius:14px;background:linear-gradient(155deg,#25203a,#11101d 72%);padding:12px;box-shadow:0 8px 18px #0005,inset 0 1px #ffffff0a;gap:7px;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--b);box-shadow:0 0 14px var(--b)}.card h3{font-size:14px;line-height:1.3}.art{height:76px;border:1px solid color-mix(in srgb,var(--b) 55%,transparent);background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--b) 45%,transparent),transparent 68%),linear-gradient(135deg,#171326,#090812);position:relative;overflow:hidden}.art:before{content:"✦";position:absolute;inset:5px 0;text-align:center;font-size:48px;color:var(--b);opacity:.7;text-shadow:0 0 20px var(--b);transform:rotate(-12deg)}
+.card.a{border:1px solid transparent;background:linear-gradient(#171326,#100e1b) padding-box,linear-gradient(120deg,#f43f5e,#facc15,#22c55e,#38bdf8,#a855f7) border-box}.card.dv{border:1px solid #d8b4fe;box-shadow:0 0 0 1px #a855f755,0 0 24px #9333ea44}.card.dv .art:before{content:"✧";font-size:56px;color:#e9d5ff}
+.ab{border-top:1px solid #3a3153;padding-top:7px;min-height:54px;color:#d8d0ec;line-height:1.4}.rr{font-weight:750}.bt{gap:6px}.bt button{padding:7px 8px;font-size:11px;min-width:0}
+#md{backdrop-filter:blur(10px);background:#05040bd9}#md>div{background:linear-gradient(145deg,#201a35,#0e0d19);border:1px solid #8b5cf6;border-radius:18px;box-shadow:0 20px 60px #000b}
+table{border-collapse:collapse}td{padding:7px;border-bottom:1px solid #39314d}
+.u{background:#151226;border:1px solid #37304d;border-radius:9px;padding:6px}.u small{font-size:10px}
+#acl>div{background:#17132699;border-radius:9px;padding:7px 9px!important}
+textarea{font:inherit;padding:10px}
+@media(min-width:850px){body{padding:24px}.p{padding:18px}.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media(max-width:520px){body{padding:8px;font-size:13px}h1{letter-spacing:.07em}.p{border-radius:13px;padding:11px}.row{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px}.row button{padding:9px 7px;font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:9px;font-size:11px}.card h3{font-size:12px}.art{height:58px}.bt{flex-wrap:wrap}.bt button{flex:1 1 28%}#info{width:38px;height:38px}}
+
+
+/* V16 — molduras clássicas de raridade restauradas */
+.card,.ix{border:4px solid var(--b);border-radius:12px;background:linear-gradient(155deg,#25203a,#11101d 72%);box-shadow:0 8px 18px #0007,inset 0 1px #ffffff0a}
+.card:before{height:3px;opacity:.9}
+.card.a{border:4px solid transparent;border-image:linear-gradient(135deg,#f43f5e,#facc15,#22c55e,#38bdf8,#a855f7) 1;border-radius:10px}
+.card.dv{border:4px solid #d8b4fe;box-shadow:0 0 0 2px #a855f788,0 0 24px #9333ea66,inset 0 0 18px #9333ea22}
+.card.dv .rr{color:#eadcff}
+.card .art{image-rendering:pixelated;border-radius:5px}
+#sc{image-rendering:pixelated}
+</style></head><body><button id="info" onclick="openI()">!</button><div id="md" onclick="if(event.target==this)this.style.display='none'"><div id="mdc"></div></div><h1>⚔ JOGO DA TORRE ⚔ <small style='display:inline;font-size:11px'>v16 · EDIÇÃO SOMBRIA</small></h1>
+<div class="p"><div class="mo" id="m"></div><div class="c" id="s"></div><div class="c" id="lg" style="color:#e0b030"></div><div class="c" id="ti"></div><div class="c" id="pl"></div></div>
+<div class="p"><h2>⚔ Batalha</h2><canvas id="sc" width="160" height="72"></canvas><div id="bt"></div><div id="bs"></div></div>
+<div class="p"><h2>🌍 Mundos</h2><div id="wd"></div></div>
+<div class="p"><h2>🎮 Modos de jogo</h2><div id="mo2"></div></div>
+<div class="p"><h2 onclick="tgl('lbw')" style="cursor:pointer">🏆 Ranking e recordes <small style="display:inline">(toque para abrir)</small></h2><div id="lbw" style="display:none"><div id="lb"></div></div></div>
+<div class="p"><h2>🗝 Mini Bosses da Torre 2</h2><div id="mbl"></div></div>
+<div class="p"><h2>💾 Backup do progresso</h2><div class="c">Gere o código, guarde num bloco de notas e cole aqui para restaurar se precisar.</div><div class="row"><button onclick="bx()">Gerar código</button><button onclick="bi()">Restaurar do código</button></div><textarea id="bk" rows="3" style="width:100%;background:#0c0a12;color:#e8e2f0;border:1px solid #2a2338;border-radius:8px"></textarea></div>
+<div class="p"><h2>🛡 Times</h2><div id="tm"></div></div>
+<div class="p"><h2>🧙 Bonequinho</h2><div class="row" id="dl"></div><div class="c" id="pt"></div><div class="c" id="xa"></div></div>
+<div class="p"><h2>🎒 Bag de poções</h2><div class="c" id="fg"></div><div class="row" id="bg"></div><h2 style="margin-top:14px">🧿 Acessórios e relíquias</h2><div id="acl"></div></div>
+<div class="p"><h2>🏅 Títulos</h2><div class="row" id="tt"></div></div>
+<div class="p"><h2>🎲 Dados</h2><div class="row" id="d"></div></div>
+<div class="p"><h2>♻ Renascimento</h2><div id="rb"></div><div class="row" id="tr"></div></div>
+<div class="p"><h2 onclick="tgl('ixw')" style="cursor:pointer">📖 Índice de coleção <small style="display:inline">(toque para abrir)</small></h2><div id="ixw" style="display:none"><div class="row" id="ix"></div></div></div>
+<div class="grid" id="g"></div>
+<script>
+const T=[{n:'Comum',c:'#8a8a8a',i:[15,30]},{n:'Prata',c:'#c0c8d4',i:[55,65]},{n:'Ouro',c:'#e0b030',i:[180,220]},{n:'Roxa',c:'#9b4dff',i:[550,650]},{n:'Vermelha',c:'#e03030',i:[1800,2200]},{n:'Arco-íris',c:'#fff',i:[1e4,1e4]},{n:'Divina',c:'#000',i:[5e4,5e4]}],HP=[200,500,800,1000,1800,2500,4000],AT=[100,300,400,600,1000,1800,3000],RO={D:[.8,1.2],T:[1.4,.6],H:[1,.5],S:[1,.7]},IC={D:'⚔',T:'🛡',H:'✚',S:'✦'};
+const R=[[0,'T','Gorn, o Vigia Esquecido','Postura Frágil: bloqueia o primeiro golpe'],[0,'D','Brum, o Lenhador Maldito','Machadada Pesada: 20% de dano dobrado'],[0,'D','Lia, a Aprendiz de Chamas','Faísca: queima o inimigo'],[0,'D','Tobi, o Ladrão das Sombras','Mãos Leves: rouba dinheiro nas vitórias'],[0,'H','Selene, a Curandeira do Vale','Chá Quente: cura o time a cada rodada'],[0,'T','Dunk, o Escudeiro Teimoso','Muralha Pequena: protege os aliados'],[0,'S','Yuna, a Bardo das Ruínas','Canção Antiga: aumenta o ataque do time'],
+[1,'D','Lyra, a Lança de Luar','Estocada Lunar: dano dobrado no escuro'],[1,'T','Borin, o Martelo de Ferro','Impacto Sísmico: atrai todos os golpes'],[1,'D','Mei, a Dançarina das Lâminas','Valsa de Aço: ataca três vezes'],[1,'H','Elara, a Guardiã da Aurora','Luz Matinal: cura o time'],[1,'S','Zhan, o Monge do Vento','Palma do Furacão: fortalece o time'],
+[2,'S','Aurelius, o Rei Sem Coroa','Decreto Real: o time ganha poder'],[2,'D','Kitsu, a Raposa de Nove Caudas','Nove Ilusões: cópias que desviam ataques'],[2,'D','Azrael, o Ceifador Cansado','Foice Final: executa inimigos fracos'],[2,'T','Bastion, o Colosso de Bronze','Parede Viva: absorve o dano dos aliados'],[2,'H','Solana, a Guardiã do Deserto','Oásis: cura o time e remove efeitos'],
+[3,'D','Kaeron, o Cavaleiro das Cinzas','Marca das Cinzas: no terceiro golpe, tudo explode'],[3,'S','Nyx, a Imperatriz da Noite','Manto da Noite: protege o time'],[3,'D','Valdor, o Dragão Adormecido','Despertar: dano cresce a cada rodada'],[3,'H','Ishtar, a Deusa Esquecida','Bênção Antiga: grande cura no time'],[3,'T','Thorn, o Muro de Obsidiana','Pele de Pedra: reduz o dano recebido'],
+[4,'D','Ignis Rex, o Rei das Brasas','Inferno Absoluto: queima o andar inteiro'],[4,'H','Phoenix, a Ave Renascida','Renascer: cura enorme no time'],[4,'T','Behemoth, o Devorador de Mundos','Fome Infinita: devora o dano recebido'],[5,'D','Zephyra, a Imperatriz do Vazio','Colapso Estelar: dobra o dano a cada rodada'],[5,'S','Omnis, o Primeiro Dado','Rolagem Final: efeito aleatório a cada rodada']];
+{const a=['Ka','Mo','Vel','Ar','Ty','Zu','Ni','Bor','Sel','Dra','Thal','Eon'],b=['ron','mira','dor','xia','gar','lys','nor','vek','ra','thos','wen','kai'],E={D:['Lâmina das Cinzas','Caçador do Abismo','Fúria Rubra','Sombra Cortante','Trovão Cinzento','Ceifa Silenciosa'],T:['Muralha de Ferro','Escudo Eterno','Guardião da Pedra','Bastião Sombrio','Colosso do Vale','Rocha Viva'],H:['Luz Serena','Chama que Cura','Fonte Antiga','Bênção do Alvorecer','Mão Gentil','Orvalho Sagrado'],S:['Voz do Comando','Estandarte Real','Canto de Guerra','Olho do Estrategista','Aura Inspiradora','Pacto de Aço']},AN={D:['Golpe','Corte','Investida','Estocada','Fúria','Tempestade','Rajada','Impacto','Ceifa','Rompante','Lâmina','Trovão'],T:['Muralha','Escudo','Bastião','Postura','Couraça','Guarda','Barreira','Pele','Rocha','Fortaleza','Armadura','Bloqueio'],H:['Cura','Sopro','Bênção','Orvalho','Luz','Prece','Fonte','Toque','Renovo','Aura','Alento','Graça'],S:['Canto','Grito','Decreto','Estandarte','Pacto','Comando','Inspiração','Ordem','Hino','Brado','Aliança','Voz']},NN=['das Cinzas','da Aurora','do Abismo','da Noite','do Vazio','da Tormenta','do Fim'],cy=['D','D','T','H','S'];let i=0;[[0,43],[1,10],[2,13],[3,5],[4,2]].forEach(([t,n])=>{for(let j=0;j<n;j++,i++){const ro=cy[j%5];R.push([t,ro,a[i%12]+b[Math.floor(i/12)%12]+', '+E[ro][i%6],AN[ro][i%12]+' '+NN[Math.floor(i/12)%7]])}})}
+const TBN=[[3,0,0],[0,0,3],[0,3,0],[5,0,0],[0,0,5],[0,5,0],[4,4,4]];
+R.push([6,'S','Seraphiel, o Arcanjo da Aurora','Coro Celestial: fortalece muito o time'],[6,'D','Chronos, o Tecelão do Tempo','Fio do Destino: golpes devastadores'],[6,'H','Gaia, a Mãe Primordial','Renascimento Verde: cura enorme e constante'],[6,'T','Atlas, o Sustentador do Céu','Peso do Mundo: absorve quase todo o dano'],[6,'D','Ignivorax, o Dragão Primordial','Ativa (automática): a cada 4 rodadas, por 2 turnos ganha +20% de vida e dano e causa dano verdadeiro, ignorando barreira. Passiva (só como carta): ataca em área e aplica queimadura de 10% da vida do alvo por pilha, até 3 pilhas, por 3 turnos',1]);
+const DG=()=>R.findIndex(r=>r[4]);
+const pr=k=>({D:.10+(k%5)*.05,T:.15+(k%4)*.05,H:1.2+(k%4)*.2,S:.10+(k%4)*.05})[R[k][1]];
+const EF=[['Golpe Crítico',.2,v=>Math.round(v*100)+'% de chance de dano dobrado'],['Vampirismo',.5,v=>'recupera '+Math.round(v*100)+'% do próprio ataque em vida por rodada'],['Congelar',.15,v=>Math.round(v*100)+'% de chance de congelar o inimigo e anular o ataque dele'],['Reflexo',.4,v=>'devolve '+Math.round(v*100)+'% do dano sofrido ao inimigo'],['Executar',.8,v=>'+'+Math.round(v*100)+'% de dano em inimigo com menos de 25% de vida'],['Escudo',.3,v=>'começa a batalha com escudo de '+Math.round(v*100)+'% da própria vida'],['Veneno',.01,v=>'envenena: o inimigo perde '+(v*100).toFixed(1)+'% da vida máxima por rodada'],['Atordoar',4,v=>'atordoa o inimigo a cada '+Math.round(v)+' rodadas'],['Frenesi',.1,v=>'o dano cresce '+Math.round(v*100)+'% por rodada (até 5×)'],['Regeneração',.08,v=>'recupera '+Math.round(v*100)+'% da vida por rodada'],['Ressurreição',.4,v=>'revive uma vez por batalha com '+Math.round(Math.min(.9,v)*100)+'% da vida'],['Maldição',.15,v=>'reduz em '+Math.round(Math.min(.5,v)*100)+'% o ataque do inimigo'],['Fúria',1,v=>'ganha até +'+Math.round(v*100)+'% de dano conforme perde vida'],['Barreira',.1,v=>'o time sofre '+Math.round(v*100)+'% menos dano']];
+const fxk=k=>{const t=R[k][0],e1=k%14,e2=(e1+1+Math.floor(k/14)%13)%14;return[e1,e2].map(e=>[e,e==7?3+(k%3):EF[e][1]*(.8+((k*3+e)%5)*.1)*(1+t*.08)])};
+const E=(x,e)=>{const f=(x.ef||[]).find(a=>a[0]==e);return f?f[1]:0};
+function hurt(x,dm){if(x.sh>0){const a=Math.min(x.sh,dm);x.sh-=a;dm-=a}x.h=Math.max(0,x.h-dm);if(x.h<=0&&!x.rv&&E(x,10)){x.rv=1;x.h=Math.floor(x.mh*Math.min(.9,E(x,10)))}}
+const abt=k=>{const r=R[k];if(r[4])return r[3];const n=r[3].split(':')[0],p=pr(k),q=Math.round(p*100),ro={D:'',T:' · Tanque: atrai golpes e reduz '+q+'% do dano',H:' · Healer: cura '+p.toFixed(1)+'× o ataque',S:' · Suporte: +'+q+'% de dano ao time'}[r[1]];return n+': '+fxk(k).map(([e,v])=>EF[e][2](v)).join(' · ')+ro};
+const bur=t=>{t.bn=t.bn||[];if(t.bn.length<3)t.bn.push(3)},tk=(t,m)=>{if(!t.bn||!t.bn.length)return 0;const x=Math.floor(m*.1*t.bn.length);t.bn=t.bn.map(v=>v-1).filter(v=>v>0);return x};
+function gdg(){const k=DG();S.seen[k]=1;if(S.cards[k])S.cards[k].n+=100;else S.cards[k]={k,n:100,b:T[6].i[0],lv:1,g:0,l:10};S.lg='🐉 VOCÊ DERROTOU O DRAGÃO PRIMORDIAL E O OBTEVE!'}
+const need=()=>Object.values(S.cards).filter(c=>c.lv>=100).length>=3;
+function wp(){$('wd').innerHTML=`<div class='row'><button style='${S.w==1?'background:#4a1a22':''}' onclick='sw(1)'>🌍 Mundo 1<small>Torre andar ${S.fl}/100 · chefe Dragão</small></button><button style='${S.w==2?'background:#4a1a22':''}' ${S.u2?'':'disabled'} onclick='sw(2)'>🌑 Mundo 2<small>${S.u2?'Torre andar '+S.f2+'/100 · exige 3 personagens nv 100':'🔒 passe do andar 100'}</small></button></div>`}
+function sw(w){if(B&&B.m!='t'){S.lg='Termine o modo atual (boss, arena ou desafio) antes de trocar de mundo.';hud();return}if(w==2&&!need()){S.lg='O Mundo 2 exige 3 personagens no nível 100.';hud();return}S.w=w;B=null;startT();draw()}
+function tp(){wp();const L=TT.map((t,i)=>[i,t,TBN[i]]).filter(([i])=>R.every((r,k)=>r[0]!=i||r[4]||r[5]||S.seen[k]));if(S.gt)L.push(['g','Matador de Gigantes',[20,20,20]]);$('tt').innerHTML=L.length?L.map(([i,t,b])=>`<button style="${S.et===i?'background:#4a1a22':''}" onclick="eqt('${i}')">🏅 ${t}<small>${b[0]?'+'+b[0]+'% 💰 ':''}${b[1]?'+'+b[1]+'% 🍀 ':''}${b[2]?'+'+b[2]+'% ⚔':''}${S.et===i?' · equipado':''}</small></button>`).join(''):'<div class="c">Complete uma raridade no índice ou derrote o boss difícil para ganhar títulos.</div>'}
+function eqt(i){const v=i=='g'?'g':+i;S.et=S.et===v?null:v;lite();hud()}
+const D=[{n:'Madeira',p:100,w:[75,25,0,0,0,0]},{n:'Ferro',p:5000,w:[0,70,30,0,0,0]},{n:'Ouro',p:5e4,w:[0,0,75,25,0,0],r:1},{n:'Cósmico',p:5e5,w:[0,0,0,88,11.8,.2],r:3},{n:'Divino',p:5e7,w:[0,0,0,40,45,14.85,.15],r:5}];
+const SL=['Cabeça','Torso','Pernas','Costas'],AR=['Comum','Incomum','Raro','Épico','Lendário'],AC=[5,2.5,1,.5,.1],AO=['#8a8a8a','#4caf50','#4a90e2','#9b4dff','#e0b030'];
+const A=[[['Boné Remendado',3,0,0],['Capuz do Andarilho',0,5,0],['Elmo do Vigia',0,0,8],['Coroa de Espinhos',12,5,0],['Halo do Dado Eterno',0,20,10]],[['Colete de Couro Velho',0,0,3],['Túnica do Viajante',5,0,0],['Peitoral de Ferro Negro',0,0,10],['Manto das Brasas',5,0,15],['Armadura do Primeiro Andar',10,0,25]],[['Calças Remendadas',0,2,0],['Botas de Corda',5,0,0],['Grevas do Guardião',0,0,8],['Botas do Vento Sombrio',10,8,0],['Passos do Dado Cósmico',20,15,0]],[['Mochila de Pano',3,0,0],['Capa Esfarrapada',0,5,0],['Aljava de Ossos',0,0,10],['Asas de Corvo',0,8,12],['Asas do Anjo Caído',15,25,0]]];
+const PN={m:'Dinheiro',l:'Sorte',d:'Dano',h:'Vida'},PT=[[120,2],[300,2.5],[600,3]],P={m:PT,l:PT,d:PT,h:[[120,1.3],[300,1.6],[600,2]]},TT=['Colecionador Comum','Colecionador Prata','Colecionador Ouro','Colecionador Roxo','Colecionador Rubro','Colecionador Arco-íris','Colecionador Divino'];
+let S={money:500,cards:{},seen:{},rb:0,pt:0,tr:{m:0,l:0,d:0},fl:1,cy:0,eq:[null,null,null,null],pot:{},bag:{m:[0,0,0],l:[0,0,0],d:[0,0,0],h:[0,0,0]},teams:[{n:'Time de dano',m:[]},{n:'Time de defesa',m:[]},{n:'Time 3',m:[]}],act:0,nb:0,gt:0,et:null,w:1,f2:1,u2:0,fr:{t:0,g:0},own:{},mb:{},rec:{fl:0,pw:0,mo:0},dd:'',lm:0,bw:0,lg:''},B=null;
+try{const x=localStorage.getItem('torre3');if(x)S=Object.assign(S,JSON.parse(x));S.xa=S.xa||{}}catch(e){S.xa=S.xa||{}}
+const $=i=>document.getElementById(i),ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sn=k=>R[k][2].split(',')[0];
+const F=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'k':Math.floor(n)+'';
+const ac=i=>S.eq.reduce((a,r,s)=>a+(r==null?0:A[s][r][i+1]),0)+xs(i),pm=t=>S.pot[t]&&S.pot[t].u>Date.now()?S.pot[t].x:1,tb=i=>S.et=='g'?(S.gt?20:0):(typeof S.et=='number'?TBN[S.et][i]:0);
+const XA=[['Selo do Gigante Menor',9,6,9],['Coroa do Gigante Rubro',24,15,24],['Olho do Titã Ancestral',45,75,30],['Fragmento do Olho Violeta',18,12,22],['Corrente do Trono Abissal',26,18,28],['Insígnia do Campeão da Arena',12,8,18],['Núcleo da Última Onda',22,14,25]],xs=i=>Object.keys(S.xa||{}).reduce((a,d)=>a+(XA[+d]?XA[+d][i+1]:0),0);
+const luck=()=>(Object.values(S.cards).reduce((a,c)=>a+c.l+(c.tr==3?8:0),0)+ac(1)+Math.min(50,S.tr.l*2))*pm('l')+tb(1);
+const mM=()=>(1+.25*S.rb)*(1+.05*S.tr.m)*(1+ac(0)/100)*pm('m')*(1+tb(0)/100),dM=()=>(1+.05*S.tr.d)*(1+ac(2)/100)*pm('d')*(1+tb(2)/100);
+const cp=c=>(1+.05*(c.lv-1))*(1+.1*(c.n-1))*(1+GR[c.gr||0]),inc=c=>c.b*cp(c)*mM()*tm(c,0),tot=()=>Object.values(S.cards).reduce((a,c)=>a+inc(c),0);
+const upc=c=>Math.max(50,Math.floor(c.g*.1)),rbc=()=>1e5*2**S.rb;
+function mk(){const u=mk0();return u}
+function mk0(){const t=S.teams[S.act].m.filter(k=>S.cards[k]),ids=t.length?t:Object.keys(S.cards).map(Number).sort((a,b)=>R[b][0]-R[a][0]).slice(0,6);
+return ids.map(k=>{const c=S.cards[k],r=R[k],m=RO[r[1]],h=Math.floor(HP[r[0]]*m[0]*cp(c)*tm(c,2)*pm('h'));const ef=r[4]?[]:fxk(k),e5=ef.find(a=>a[0]==5);return{k,ro:r[1],h,mh:h,a:Math.floor(AT[r[0]]*m[1]*cp(c)*tm(c,1)*dM()),ef,sh:e5?Math.floor(h*e5[1]):0}})}
+function startT(){const u=mk();if(!u.length){B=null;return}const w2=S.w==2,f=w2?S.f2:S.fl,b=f%10==0,h=Math.floor(300*(w2?40:1)*1.105**(f-1)*(b?2.4:1)*1.25**S.cy);B={m:'t',u,f:{dr:f==100&&!w2,mb:w2&&b&&f<100?f:0,ph:w2&&f==100?1:0,n:w2&&f==100?'Soberano do Olho Violeta':f==100&&!w2?'Ignivorax, o Dragão Primordial':(w2?'[Mundo 2] ':'')+(w2&&b&&f<100?'Mini Boss: '+MBN(f):b?'Chefe do andar '+f:'Guardião do andar '+f),h,m:h,a:Math.floor(25*(w2?30:1)*1.085**(f-1)*(b?1.35:1)*1.18**S.cy)},msg:''}}
+function boss(d){if(Date.now()<S.nb||(B&&B.m!='t'))return;const u=mk();if(!u.length)return;const hp=[2e8,5e8,1e9][d];B={m:'b',d,u,f:{n:['Gigante Menor','Gigante Rubro','Titã Ancestral'][d],h:hp,m:hp,a:Math.max(1,Math.floor(Math.max(...u.map(x=>x.mh))*.4))},msg:'A batalha começou!'};lite();drawB()}
+function rnd(){if(!B)startT();if(!B)return;const u=B.u.filter(x=>x.h>0);if(!u.length)return end(0);
+B.rd=(B.rd||0)+1;const dg=u.find(x=>x.k==DG()),ph=B.rd%4,dbuf=dg&&(ph==1||ph==2),d=u.reduce((a,x)=>{let m=x.a*(x.k==DG()&&dbuf?1.2:1);m*=1+E(x,8)*Math.min(B.rd,5);m*=1+E(x,12)*(1-x.h/x.mh);if(B.f.h<B.f.m*.25&&E(x,4))m*=1+E(x,4);if(Math.random()<E(x,0))m*=2;return a+m},0)*(1+u.filter(x=>x.ro=='S').reduce((a,x)=>a+pr(x.k),0));if(dg){if(ph==1)dg.h=Math.min(dg.mh,dg.h+Math.floor(dg.mh*.2));bur(B.f)}u.forEach(x=>{B.f.h-=B.f.m*E(x,6)*(B.m=='b'?.3:.6);if(E(x,9))x.h=Math.min(x.mh,x.h+x.mh*E(x,9));if(E(x,1))x.h=Math.min(x.mh,x.h+x.a*E(x,1));if(Math.random()<E(x,2))B.f.fz=1});{const dd=d+tk(B.f,B.f.m);if(B.f.sh>0){const ab=Math.min(B.f.sh,dd);B.f.sh-=ab;B.f.h-=dd-ab}else B.f.h-=dd}B.msg='⚔ Seu time causou '+F(d)+(B.f.bn&&B.f.bn.length?' · 🔥 queimadura x'+B.f.bn.length:'');lunge=6;hit=6;fx.push({x:130,y:26,t:'-'+F(d),c:'#ffd23f',l:18});
+if(!B.nohl)u.filter(x=>x.ro=='H').forEach(x=>{const t=u.reduce((a,b)=>b.h/b.mh<a.h/a.mh?b:a);t.h=Math.min(t.mh,t.h+x.a*pr(x.k))});
+if(B.f.h<=0)return end(1);{const stn=u.some(x=>E(x,7)&&B.rd%Math.round(E(x,7))==0);if((B.f.fz||stn)&&(B.m!='b'||Math.random()<.5)){B.msg+=B.f.fz?' · ❄ inimigo congelado':' · 💫 inimigo atordoado'}else{const tg=u.find(x=>x.ro=='T')||u[ri(0,u.length-1)],cu=1-Math.min(.5,Math.max(0,...u.map(x=>E(x,11)))),br=1-Math.min(.6,u.reduce((a,x)=>a+E(x,13),0)),dm=Math.floor(B.f.a*cu*br*(tg.ro=='T'?1-pr(tg.k):1));hurt(tg,dm);const rf=E(tg,3);if(rf)B.f.h-=dm*rf;fx.push({x:6+B.u.indexOf(tg)*17,y:36,t:'-'+F(dm),c:'#ff5555',l:18});B.msg+=' · 💥 '+sn(tg.k)+' sofreu '+F(dm)}B.f.fz=0;if(B.m=='b')B.f.a=Math.floor(B.f.a*1.05)}
+if(B.f.h<=0)return end(1);u.forEach(x=>{const t=tk(x,x.mh);if(t){x.h=Math.max(0,x.h-t);fx.push({x:6+B.u.indexOf(x)*17,y:30,t:'-'+F(t),c:'#ff9933',l:14})}});if(B.m=='b'&&B.d==2){u.forEach(x=>x.h=Math.max(0,x.h-Math.floor(x.mh*.02)));B.msg+=' · 🔥 queimadura em todos'}drawB()}
+function end(w){if(B.m=='a'){if(w){B.wv++;B.f=arenaFoe(B.wv);B.u.filter(x=>x.h>0).forEach(x=>x.h=Math.min(x.mh,x.h+Math.floor(x.mh*.2)));B.msg='🌊 Onda '+B.wv;S.lg=B.msg;drawB()}else endA();return}if(B.m=='d'){dayEnd(w);return}if(w&&B.m=='t'&&B.f.ph&&B.f.ph<3){const f=B.f;f.ph++;f.a=Math.floor(f.a*1.1);if(f.ph==3){f.m=Math.floor(f.m*1.2);f.sh=Math.floor(f.m*.3)}f.h=f.m;B.msg='👹 FASE '+f.ph+'! '+(f.ph==2?'+10% de ataque':'ataque, escudo e vida extra');S.lg=B.msg;drawB();return}if(B.m=='b'){if(w)bwin();else S.lg='💀 O boss venceu o seu time. Ele volta em 5 minutos.';S.nb=Date.now()+3e5}else if(w){drops();if(S.w==2){if(B.f.mb&&!S.mb[B.f.mb]){S.mb[B.f.mb]=1;S.lg='🗝 Mini Boss derrotado! '+MBN(B.f.mb)+' agora pode sair no dado ('+T[R.find(r=>r[5]==B.f.mb)[0]].n+').'}S.f2++;if(S.f2>100){S.f2=1;S.lg='🏆 Mundo 2 completo! Mais mundos em breve.'}}else{if(S.fl==100&&Math.random()<5e-4)gdg();S.fl++;if(S.fl>100){S.cy++;S.fl=1;S.u2=1;S.lg='🏆 Torre completa! Mundo 2 liberado. Ciclo '+(S.cy+1)}}}else{if(S.w==2)S.f2=1;else S.fl=1}B=null;startT();draw()}
+function giveAcc(q){const s=ri(0,3),k=s+'-'+q,nw=!S.own[k];S.own[k]=1;if(S.eq[s]==null||S.eq[s]<q){S.eq[s]=q;S.lg='🎒 Novo acessório equipado: '+A[s][q][0]+' ('+AR[q]+')'}else S.lg='🎒 Acessório obtido: '+A[s][q][0]+' ('+AR[q]+')'+(nw?'':' (repetido)')}
+function drops(){if(S.w==2&&Math.random()<.12){S.xa=S.xa||{};const id=Math.random()<.55?3:4;S.xa[id]=1;S.lg='🌑 Relíquia exclusiva do Mundo 2: '+XA[id][0]+'!'}if(Math.random()<.03){S.fr.t++;S.lg='🔷 Fragmento de Trait!'}if(Math.random()<.015){S.fr.g++;S.lg='💠 Fragmento de Grade!'}const f=1+luck()/100,r=Math.random()/f,lv=r<.07?3:r<.3?2:1;if(Math.random()<.1){const t='mldh'[ri(0,3)];S.bag[t][lv-1]++;S.lg='🧪 Poção de '+PN[t]+' nv'+lv+' na bag!'}for(let q=4;q>=0;q--)if(Math.random()<AC[q]/100*f){giveAcc(q);break}}
+function bwin(){const d=B.d,f=1+luck()/100,mo=[1e6,5e6,5e7][d],t='mldh'[ri(0,3)];S.money+=mo;if(Math.random()<[.18,.28,.42][d]){S.xa=S.xa||{};const id=d==2?2:d;S.xa[id]=1;}const pg=Math.random()<.5;if(pg)S.bag[t][d]++;let x='';
+if(d==1&&Math.random()<.2*f){giveAcc(2);x=' · '+S.lg}if(d==2&&Math.random()<.1*f){giveAcc(Math.random()<.2?4:3);x=' · '+S.lg}
+if(Math.random()<Math.min([.08,.15,.25][d]*f,[.2,.3,.4][d])){S.xa=S.xa||{};S.xa[d]=1;x+=' · ⭐ Acessório exclusivo: '+XA[d][0]}
+if(d==2&&Math.random()<5e-3){S.gt=1;x+=' · 🏆 TÍTULO MATADOR DE GIGANTES!'}S.lg='👹 Boss derrotado! +'+F(mo)+(pg?' e poção de '+PN[t]+' nv'+(d+1):'')+x}
+let AU={};
+function autoT(i){AU[i]=!AU[i];lite()}
+let ax=0;setInterval(()=>{if(S.ar&&S.money>=rbc())reb();let any=0;Object.keys(AU).forEach(i=>{if(!AU[i]||S.money<D[i].p)return;any=1;roll(+i,1)});if(any&&++ax%4==0)lite()},600);
+function roll(i,au){const d=D[i];if((d.r&&S.rb<d.r)||S.money<d.p)return;S.money-=d.p;const f=Math.min(2,1+luck()/100),w=d.w.map((x,k)=>k>=2&&k<6?x*f:x);if(w.length>6)w[6]=d.w[6]*w.slice(0,6).reduce((a,b)=>a+b)/d.w.slice(0,6).reduce((a,b)=>a+b);let r=Math.random()*w.reduce((a,b)=>a+b),t=0;while(t<w.length-1&&r>=w[t]){r-=w[t];t++}
+const o=R.map((x,k)=>k).filter(k=>R[k][0]==t&&(!R[k][4]||(i==4&&S.u2&&Object.values(S.cards).some(c=>c.lv>=100)))&&(!R[k][5]||S.mb[R[k][5]])),k=o[ri(0,o.length-1)];S.seen[k]=1;const add=t==6?100:1,nw=!S.cards[k];if(S.cards[k])S.cards[k].n+=add;else S.cards[k]={k,n:add,b:ri(...T[t].i),lv:1,g:0,l:ri(1,10)};S.lg='Você tirou: '+R[k][2]+' ('+T[t].n+')'+(add>1?' · +100 no stack!':'');if(!au||nw)draw();else if(t>=3)lite();else hud()}
+function up(k,mx){const c=S.cards[k];do{const p=upc(c);if(c.lv>=100||S.money<p)break;S.money-=p;c.lv++}while(mx);draw()}
+function del(k){const c=S.cards[k];const u=R[k][0]==6?100:1;if(c.n<=u)return;c.n-=u;S.money+=c.b*10;draw()}
+function reb(){if(S.money<rbc()||(B&&B.m!='t'))return;S.rb++;S.pt++;S.money=500;S.fl=1;S.cy=0;S.lg='♻ Você renasceu! +1 ponto e +25% de dinheiro.';B=null;startT();draw()}
+function tree(b){if(S.pt<1||(b=='l'&&S.tr.l>=25)||(b!='l'&&S.tr[b]>=100))return;S.pt--;S.tr[b]++;draw()}
+function act(t,l){if(!S.bag[t][l])return;const[du,x]=P[t][l],c=S.pot[t];if(c&&c.u>Date.now()&&c.x>x){S.lg='Já existe uma poção mais forte ativa.';return}S.bag[t][l]--;S.pot[t]={x,u:Date.now()+du*1000};S.lg='🧪 Poção de '+PN[t]+' nv'+(l+1)+' ativada!';draw()}
+const rs=()=>{if(!B||B.m=='t')startT()};
+function tg(k){const m=S.teams[S.act].m,i=m.indexOf(k);if(i>=0)m.splice(i,1);else if(m.length<6)m.push(k);dt();rs()}
+function setAP(v){S.ap=+v;lite()}
+function dt(){const t=S.teams[S.act];$('tm').innerHTML=`<div class="row"><select onchange="S.act=+this.value;dt();rs()">${S.teams.map((x,i)=>`<option value="${i}" ${i==S.act?'selected':''}>${x.n}</option>`).join('')}</select><input value="${t.n}" oninput="S.teams[S.act].n=this.value"></div><div class="c">Time ativo em todas as batalhas · ${t.m.filter(k=>S.cards[k]).length}/6 (vazio = os 6 melhores)</div><div class="row">${Object.keys(S.cards).map(Number).map(k=>`<button style="border-color:${T[R[k][0]].c};${t.m.includes(k)?'background:#4a1a22':''}" onclick="tg(${k})">${IC[R[k][1]]} ${sn(k)}</button>`).join('')}</div>`}
+function drawB(){const b=B;$('bt').innerHTML=!b?'<div class="c">Role um dado para ganhar seu primeiro personagem.</div>':`<div class="c"><b>${b.m=='b'?'👹 WORLD BOSS · '+['Fácil','Médio','Difícil'][b.d]:b.m=='a'?'🌊 ARENA · Onda '+b.wv:b.m=='d'?'📅 DESAFIO DIÁRIO · '+b.rule:'Andar '+S.fl+'/100 · ciclo '+(S.cy+1)}</b> · ${b.f.n}${b.f.ph?' · Fase '+b.f.ph+'/3':''}${b.f.sh>0?' · 🛡 '+F(b.f.sh):''}</div><div class="bar"><i style="width:${Math.max(0,b.f.h/b.f.m*100)}%"></i></div><div class="c">${F(Math.max(0,b.f.h))}/${F(b.f.m)} · ataque ${F(b.f.a)}</div><div class="c">${b.msg}</div><div class="row">${b.u.map(x=>`<div class="u ${x.h<=0?'dead':''}"><small>${IC[x.ro]} ${sn(x.k)}</small><div class="bar g"><i style="width:${x.h/x.mh*100}%"></i></div><small>${F(x.h)}/${F(x.mh)} · ⚔${F(x.a)}</small></div>`).join('')}</div>`;
+}
+function lite(){tp();mp();lb();mbp();acl();$('fg').textContent='💠 Fragmento de Grade: '+S.fr.g+' · 🔷 Fragmento de Trait: '+S.fr.t;$('xa').textContent=Object.keys(S.xa||{}).map(d=>'⭐ '+XA[d][0]+' (+'+XA[d][1]+'% 💰 +'+XA[d][2]+'% 🍀 +'+XA[d][3]+'% ⚔)').join('  ');$('d').innerHTML=D.map((d,i)=>{const lk=d.r&&S.rb<d.r;return `<button ${lk||S.money<d.p?'disabled':''} onclick="roll(${i})" style="flex:1">🎲 ${d.n}<small>${lk?'🔒 '+d.r+'º renascimento':F(d.p)}</small></button>`+(lk?'':`<button onclick="autoT(${i})" style="${AU[i]?'background:#4a1a22':''}">${AU[i]?'⏹ Parar':'▶ Auto'}</button>`)}).join('');
+$('dl').innerHTML=SL.map((n,s)=>{const r=S.eq[s];return `<div><small>${n}</small>${r==null?'—':`<b style="color:${AO[r]}">${A[s][r][0]}</b><small>${AR[r]}</small><small>${A[s][r][1]?'+'+A[s][r][1]+'% 💰 ':''}${A[s][r][2]?'+'+A[s][r][2]+'% 🍀 ':''}${A[s][r][3]?'+'+A[s][r][3]+'% ⚔':''}</small>`}</div>`}).join('');
+$('rb').innerHTML=`<div class="c">Renascimentos: ${S.rb} · pontos: ${S.pt} · custo: ${F(rbc())}</div><button style="width:100%" ${S.money<rbc()?'disabled':''} onclick="reb()">♻ Renascer (+1 ponto, +25% dinheiro)</button><button style="width:100%;margin-top:6px;${S.ar?'background:#4a1a22':''}" onclick="S.ar=!S.ar;lite()">${S.ar?'⏹ Parar renascimento automático':'▶ Renascimento automático'}</button>`;
+$('tr').innerHTML=[['m','💰 Dinheiro +5%',100],['l','🍀 Sorte +2%',25],['d','⚔ Dano +5%',100]].map(([b,n,mx])=>`<button ${S.pt<1||S.tr[b]>=mx?'disabled':''} onclick="tree('${b}')">${n}<small>${S.tr[b]}/${mx}</small></button>`).join('');
+$('bg').innerHTML=Object.keys(PN).map(t=>S.bag[t].map((n,l)=>n?`<button onclick="act('${t}',${l})">🧪 ${PN[t]} nv${l+1} ×${n}<small>${P[t][l][0]/60}min · ×${P[t][l][1]}</small></button>`:'').join('')).join('')||'<div class="c">Bag vazia. Vença andares e bosses para ganhar poções.</div>';
+const lf=S.nb-Date.now();$('bs').innerHTML=B&&B.m=='b'?'<div class="c">👹 Boss em combate...</div>':lf>0?`<div class="c">⏳ Próximo World Boss em ${Math.floor(lf/6e4)}:${String(Math.floor(lf/1e3)%60).padStart(2,'0')}</div>`:`<div class="row">${['Fácil · 200M','Médio · 500M','Difícil · 1B'].map((n,d)=>`<button onclick="boss(${d})">👹 ${n}<small>World Boss disponível</small></button>`).join('')}</div>`;
+$('g').innerHTML=Object.values(S.cards).sort((a,b)=>R[b.k][0]-R[a.k][0]).map(c=>{const r=R[c.k],t=T[r[0]],p=upc(c),ok=c.lv<100&&S.money>=p,m=RO[r[1]];
+return `<div class="card ${r[0]==5?'a':''} ${r[0]==6?'dv':''}" style="--b:${t.c}"><h3>${IC[r[1]]} ${r[2]}${c.n>1?' x'+c.n:''}</h3><div class="art"></div><div class="rr">${t.n}${r[4]?' · 🐉 Besta Demoníaca':''} · Nv ${c.lv}/100</div><div>💰 ${F(inc(c))}/s · 🍀 ${c.l}%</div><div>❤ ${F(HP[r[0]]*m[0]*cp(c))} · ⚔ ${F(AT[r[0]]*m[1]*cp(c))}</div><div class="ab">${abt(c.k)}</div><div class="rr">🎖 ${GN[c.gr||0]}${c.tr==null?'':' · '+TR[c.tr][0]+': '+TR[c.tr][1]}</div><div class="bt"><button ${(c.gr||0)<4&&S.fr.g>=gc(c)?'':'disabled'} onclick="gup(${c.k})">Grade<small>${(c.gr||0)>=4?'máx':gc(c)+' 💠'}</small></button><button ${S.fr.t>0?'':'disabled'} onclick="trt(${c.k})">Trait<small>1 🔷</small></button></div><div class="bt"><button ${ok?'':'disabled'} onclick="up(${c.k},0)">+1<small>${c.lv>=100?'máx':F(p)}</small></button><button ${ok?'':'disabled'} onclick="up(${c.k},1)">Max</button>${c.n>(r[0]==6?100:1)?`<button onclick="del(${c.k})">Del<small>+${F(c.b*10)}</small></button>`:''}</div></div>`}).join('');hud()}
+
+const tgl=i=>{const e=$(i);e.style.display=e.style.display=='none'?'block':'none'};
+const NR=['Comum','Prata','Ouro','Roxa','Vermelha','Arco-íris','Divina'];
+function chances(i){const d=D[i],f=Math.min(2,1+luck()/100),w=d.w.map((x,k)=>k>=2&&k<6?x*f:x),t=w.reduce((a,b)=>a+b);return w.map((x,k)=>x>0?NR[k]+': '+(x/t*100).toFixed(x/t*100<1?3:1)+'%':'').filter(x=>x).join(' · ')}
+function openI(){const H={
+'🎲 Dados':D.map((d,i)=>`<b>${d.n}</b> (${d.p?F(d.p):'grátis'}${d.r?', libera no '+d.r+'º renascimento':''})<br>${chances(i)}`).join('<br><br>')+'<br><br><small>A sorte total aumenta de leve as chances das raridades altas (máx. ×2). O Divino é fixo.</small>',
+'🎒 Poções':'Caem na torre e no boss e ficam na bag. Você ativa quando quiser. Dinheiro, sorte, dano e vida, níveis 1 a 3, com tempo e multiplicador diferentes.',
+'👹 World Boss':'Aparece a cada 5 minutos. Escolha a dificuldade. Dá dinheiro, poção e um acessório exclusivo que vale o triplo de um lendário. O título Matador de Gigantes cai com 0,5% no difícil, sem influência da sorte.',
+'♻ Renascimento':'Reinicia o dinheiro e a torre. Seus personagens ficam. Dá +1 ponto de habilidade e +25% de dinheiro permanente.',
+'🏅 Títulos':'Complete uma raridade no índice para ganhar o título dela. Equipe um por vez para receber o bônus.',
+'💠 Fragmento de Grade':'Sobe a grade de um personagem (C, B, A, S, SS). Custa 1, 2, 4 e 8 fragmentos. Como conseguir: 1,5% de chance por vitória na torre; na Arena, 25% de chance a cada 5 ondas completadas; no Desafio diário, 1 por vitória (3 na regra Gigante).','🔷 Fragmento de Trait':'Sorteia uma trait (característica) para o personagem. Custa 1 fragmento por sorteio. Como conseguir: 3% de chance por vitória na torre; na Arena, 35% de chance a cada 5 ondas; no Desafio diário, 1 por vitória (3 na regra Gigante).','🗝 Mini Bosses':'Na Torre 2 (Mundo 2), os andares 10, 20, 30, 40, 50, 60, 70, 80 e 90 têm um Mini Boss. Vencer cada um libera um personagem novo no dado, com a chance normal da raridade dele.','📦 Acessórios':'Todo acessório que cai fica guardado em Meus acessórios, ranqueado por raridade, e você pode equipar o que quiser.','🌍 Mundos':'Passando do andar 100 abre o Mundo 2. O chefe do andar 100 é o Dragão, uma Besta Demoníaca divina que pode sair no Dado Divino.'};
+$('mdc').innerHTML='<h2>❗ Ajuda do jogo</h2>'+Object.entries(H).map(([k,v])=>`<div style="margin:8px 0"><b>${k}</b><div class="c" style="text-align:left">${v}</div></div>`).join('')+'<button style="width:100%" onclick="$(\'md\').style.display=\'none\'">Fechar</button>';$('md').style.display='flex'}
+const GR=[0,.1,.25,.45,.7],GN=['C','B','A','S','SS'],gc=c=>[1,2,4,8][c.gr||0]||0;
+const TR=[['Ambicioso','+25% de dinheiro'],['Guerreiro','+25% de ataque'],['Robusto','+30% de vida'],['Sortudo','+8% de sorte'],['Equilibrado','+10% de vida, ataque e dinheiro'],['Lendário','+40% de ataque, -10% de vida']],TM={0:[1.25,1,1],1:[1,1.25,1],2:[1,1,1.3],4:[1.1,1.1,1.1],5:[1,1.4,.9]},tm=(c,i)=>c.tr==null?1:(TM[c.tr]||[1,1,1])[i];
+function gup(k){const c=S.cards[k],g=c.gr||0;if(g>=4||S.fr.g<gc(c))return;S.fr.g-=gc(c);c.gr=g+1;draw()}
+function trt(k){if(S.fr.t<1)return;S.fr.t--;S.cards[k].tr=ri(0,5);draw()}
+const RL=[['Sem cura','healers desligados'],['Gigante','inimigo com 3× a vida, recompensa ×3'],['Frágeis','seu time com 50% da vida']];
+const arenaFoe=n=>{const h=Math.floor(400*1.18**(n-1));return{n:'Onda '+n,h,m:h,a:Math.floor(30*1.10**(n-1))}};
+function arena(){if((B&&B.m!='t')||!Object.keys(S.cards).length)return;const u=mk();if(!u.length)return;B={m:'a',wv:1,u,f:arenaFoe(1),msg:'Arena iniciada!'};drawB();lite()}
+function endA(){const wv=B.wv,mo=Math.min(2e7,1200*wv**1.65)*(1+Math.min(S.rb,20)*.5);S.money+=mo;if(wv>=5&&Math.random()<Math.min(.65,.12+wv*.004)){S.xa=S.xa||{};S.xa[wv>=25?6:5]=1;S.lg='🏟️ Relíquia exclusiva da Arena obtida: '+XA[wv>=25?6:5][0]+'!'}if(wv>(S.bw||0))S.bw=wv;if(wv>=10&&wv%10===0){S.xa=S.xa||{};S.xa[6]=1;S.lg='🏟️ Relíquia exclusiva da Arena: '+XA[2][0]+'!'}let g=0,t=0;for(let i=0;i<Math.floor(wv/5);i++){if(Math.random()<.25)g++;if(Math.random()<.35)t++}S.fr.g+=g;S.fr.t+=t;S.lg=(S.lg.startsWith('🏟️')?S.lg+' · ':'')+'🌊 Arena encerrada na onda '+wv+'! +'+F(mo)+(g||t?' · '+g+' 💠 '+t+' 🔷':'');B=null;startT();draw()}
+const dk=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const cd=()=>{const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),x=Math.max(0,Math.floor((t-n)/1000)),z=v=>String(v).padStart(2,'0');return z(Math.floor(x/3600))+':'+z(Math.floor(x/60)%60)+':'+z(x%60)};
+function daily(){const k=dk();if(S.dd==k||(B&&B.m!='t'))return;const u=mk();if(!u.length)return;const rl=parseInt(k.replace(/-/g,''))%3;S.dd=k;let h=Math.floor(u.reduce((a,x)=>a+x.a,0)*40);if(rl==1)h*=3;if(rl==2)u.forEach(x=>{x.h=x.mh=Math.floor(x.mh/2)});B={m:'d',rl,rule:RL[rl][0],nohl:rl==0,u,f:{n:'Sentinela do Dia',h,m:h,a:Math.max(1,Math.floor(Math.max(...u.map(x=>x.mh))*.12))},msg:'Regra: '+RL[rl][1]};drawB();lite()}
+function dayEnd(w){const ml=B.rl==1?3:1;if(w){const mo=2e6*(1+S.rb)*ml;S.money+=mo;S.fr.t+=ml;S.fr.g+=ml;S.bag.m[2]++;S.lg='📅 Desafio vencido! +'+F(mo)+' · '+ml+' 🔷 · '+ml+' 💠 · poção de dinheiro nv3'}else{const mo=2e5*(1+S.rb);S.money+=mo;S.lg='📅 Desafio perdido. Consolo: +'+F(mo)}B=null;startT();draw()}
+function quit(){if(!B)return;if(B.m=='a')endA();else if(B.m=='d'){S.lg='📅 Você desistiu do desafio';B=null;startT();draw()}}
+function mp(){const inM=B&&B.m!='t',has=Object.keys(S.cards).length>0,k=dk();$('mo2').innerHTML=`<div class='row'><button ${inM||!has?'disabled':''} onclick='arena()'>🌊 Arena infinita<small>você chegou até a onda ${S.bw||0}</small></button><button ${inM||S.dd==k||!has?'disabled':''} onclick='daily()'>📅 Desafio diário<small>${S.dd==k?'libera à meia-noite (em '+cd()+')':RL[parseInt(k.replace(/-/g,''))%3][0]}</small></button>${B&&(B.m=='a'||B.m=='d')?`<button onclick='quit()'>🏳 Desistir<small>encerra o modo</small></button>`:''}</div>`}
+const RV=['Draveth','Mirelle','Okran','Tessaly','Vorn','Nyssa','Gorrak','Lunaris','Ashkel','Pyrra','Zolthan','Imbra'],RF=[i=>Math.round(420*.7**i)+3,i=>6e9*.33**i,i=>1e12*.22**i,i=>Math.round(60*.8**i)+2],ff=v=>'andar '+((v-1)%100+1)+' (ciclo '+(Math.floor((v-1)/100)+1)+')';
+const pwr=()=>Object.values(S.cards).map(c=>AT[R[c.k][0]]*RO[R[c.k][1]][1]*cp(c)*tm(c,1)).sort((a,b)=>b-a).slice(0,6).reduce((a,b)=>a+b,0);
+function rec(){const r=S.rec;r.fl=Math.max(r.fl,S.cy*100+S.fl);r.pw=Math.max(r.pw,pwr());r.mo=Math.max(r.mo,S.money);$('pl').textContent='🏅 Seus recordes: '+ff(r.fl)+' · poder '+F(r.pw)+' · dinheiro '+F(r.mo)+' · arena: onda '+(S.bw||0)+' | 👑 '+RV[0]+' lidera: '+ff(RF[0](0))}
+function lb(){const m=S.lm||0,r=S.rec,mine=[r.fl,r.pw,r.mo,S.bw||0][m],rows=RV.map((n,i)=>[n,RF[m](i)]).concat([['Você',mine]]).sort((a,b)=>b[1]-a[1]),tx=[v=>'chegou no '+ff(v),v=>'tem '+F(v)+' de poder',v=>'acumulou '+F(v)+' de dinheiro',v=>'chegou na onda '+v][m];
+$('lb').innerHTML=`<div class='row'>${['Andar','Poder','Dinheiro','Arena'].map((n,i)=>`<button style='${m==i?'background:#4a1a22':''}' onclick='S.lm=${i};lb()'>${n}</button>`).join('')}</div><table style='width:100%;font-size:13px'>${rows.map((x,i)=>`<tr style='${x[0]=='Você'?'color:#e0b030;font-weight:bold':''}'><td>#${i+1}</td><td>${x[0]} ${tx(x[1])}</td></tr>`).join('')}</table>`}
+R.push([0,'T','Grimlock, o Guarda da Fenda','Portão Quebrado: bloqueia a passagem do inimigo',0,10],[0,'H','Sibyl, a Vidente Quebrada','Visão Partida: cura com fragmentos de futuro',0,20],[0,'D','Rook, o Atirador Fantasma','Tiro Espectral: dispara sem ser visto',0,30],[1,'D','Vexa, a Lâmina Dupla','Dança Gêmea: ataca com duas lâminas',0,40],[1,'T','Torvald, o Escudo de Ferro Velho','Ferro Antigo: resiste a golpes pesados',0,50],[2,'H','Morwen, a Sacerdotisa Eclipsada','Eclipse Sagrado: cura sob a luz negra',0,60],[3,'D','Zarkos, o Senhor das Sombras Vivas','Sombras Vivas: ataca com o próprio escuro',0,70],[4,'T','Pyroth, o Colosso de Magma','Casca de Magma: queima quem o toca',0,80],[5,'S','Elyndra, a Rainha do Prisma','Prisma Real: fortalece o time com luz refratada',0,90]);
+S.eq.forEach((q,s)=>{if(q!=null)S.own[s+'-'+q]=1});
+const MBN=f=>R.find(r=>r[5]==f)[2].split(',')[0];
+function mbp(){$('mbl').innerHTML=`<div class='c'>Torre 2: andar ${S.f2}/100${S.u2?'':' · 🔒 passe do andar 100 da torre 1'}. Vencer cada mini boss libera o personagem no dado, com a chance normal da raridade.</div>`+R.filter(r=>r[5]).map(r=>`<div style='border-left:4px solid ${T[r[0]].c};padding:3px 8px;margin:3px 0'>Andar ${r[5]} · <b>${r[2].split(',')[0]}</b> (${T[r[0]].n}) ${IC[r[1]]} <small style='display:inline'>${S.mb[r[5]]?'✅ liberado no dado':'🔒 derrote o mini boss'}</small></div>`).join('')}
+function eqa(s,q){S.eq[s]=q;lite();hud()}
+function acl(){const L=Object.keys(S.own).map(k=>k.split('-').map(Number)).sort((a,b)=>b[1]-a[1]||a[0]-b[0]),st=a=>(a[1]?'+'+a[1]+'% 💰 ':'')+(a[2]?'+'+a[2]+'% 🍀 ':'')+(a[3]?'+'+a[3]+'% ⚔':''),
+ex=Object.keys(S.xa||{}).filter(d=>XA[+d]).map(d=>`<div style='border-left:4px solid #b78aff;padding:6px 9px;margin:5px 0'><b style='color:#d8b4fe'>✦ ${XA[+d][0]}</b> <small style='display:inline'>Relíquia exclusiva · bônus permanente</small><small>+${XA[+d][1]}% 💰 +${XA[+d][2]}% 🍀 +${XA[+d][3]}% ⚔</small></div>`).join('');
+$('acl').innerHTML=(L.length||ex?`<div class='c'>${L.length}/20 acessórios coletados (ranqueados por raridade)</div>`:'<div class="c">Nenhum acessório ainda. Eles caem na torre e no World Boss.</div>')+ex+L.map(([s,q])=>`<div style='border-left:4px solid ${AO[q]};padding:3px 8px;margin:3px 0;display:flex;justify-content:space-between;gap:6px;align-items:center'><div><b style='color:${AO[q]}'>${A[s][q][0]}</b> <small style='display:inline'>${SL[s]} · ${AR[q]}</small><small>${st(A[s][q])}</small></div><button ${S.eq[s]===q?'disabled':''} onclick='eqa(${s},${q})'>${S.eq[s]===q?'Equipado':'Equipar'}</button></div>`).join('')}
+function bx(){try{$('bk').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));S.lg='💾 Código gerado. Copie tudo da caixa.'}catch(e){S.lg='❌ Não consegui gerar o código'}hud()}
+function bi(){try{const o=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!o||typeof o.money!='number'||!o.cards)throw 0;S=Object.assign(S,o);B=null;startT();draw();S.lg='✅ Backup restaurado!'}catch(e){S.lg='❌ Código inválido'}hud()}
+function ix(){$('ix').innerHTML=R.map((r,k)=>`<div class="ix ${S.seen[k]?'':'off'}" style="--b:${T[r[0]].c}">${IC[r[1]]} ${S.seen[k]?sn(k):'???'}</div>`).join('')}
+function draw(){lite();dt();ix();drawB()}
+function hud(){$('m').textContent='💰 '+F(S.money);$('s').textContent=Object.keys(S.cards).length+'/'+R.length+' personagens · '+F(tot())+'/s · sorte '+luck().toFixed(0)+'%';$('lg').textContent=S.lg;
+$('ti').textContent=S.et==null?'Nenhum título equipado':'🏅 '+(S.et=='g'?'Matador de Gigantes':TT[S.et]);
+$('pt').textContent=Object.keys(PN).map(t=>pm(t)>1?'🧪 '+PN[t]+' ×'+pm(t)+' ('+Math.ceil((S.pot[t].u-Date.now())/1000)+'s)':'').filter(x=>x).join('  ')}
+const SP=['001100001100','001110011100','011111111110','111111111111','112331133211','112331133211','111111111111','011411114110','011422222110','001111111100','011001100110','111001100111'],PC={1:'#5a1020',2:'#c0392b',3:'#ffd23f',4:'#e8e2f0'};
+const cx=$('sc').getContext('2d'),RC={D:'#c0392b',T:'#4a90e2',H:'#3fa05a',S:'#e0b030'},BD=['00111100','01222210','01252510','00222200','03333330','23333332','03333330','03311330','01100110','11100111'],BP={1:'#2a2338',2:'#e8c9a0',5:'#111'},TP={1:'#1e3a5f',2:'#3a7ac0',3:'#ffd23f',4:'#e8e2f0'};
+let fx=[],hit=0,lunge=0,fr=0;
+function bg(){
+ const w2=S.w==2, W=160,H=72, g=cx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,w2?'#100824':'#17233b');g.addColorStop(.55,w2?'#32105d':'#34516a');g.addColorStop(1,w2?'#100b25':'#151629');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ // distant skyline and atmospheric stars
+ for(let i=0;i<34;i++){const x=(i*47+13)%160,y=(i*19+fr*.12)%43;cx.fillStyle=w2?'#c084fc':'#c7e7ff';cx.globalAlpha=.18+((i%4)*.08);cx.fillRect(x,y,1,1)}cx.globalAlpha=1;
+ if(!w2){
+  // World 1: dawn-lit ancient valley, mountains, tower and golden banners
+  cx.fillStyle='#26334b';cx.beginPath();cx.moveTo(0,52);[[0,34],[18,20],[36,39],[58,16],[79,38],[104,22],[128,40],[148,25],[160,36],[160,58]].forEach(([x,y])=>cx.lineTo(x,y));cx.closePath();cx.fill();
+  cx.fillStyle='#101321';[[8,37,13,22],[29,32,12,27],[52,40,15,19],[91,34,13,25],[119,38,17,21],[143,32,12,27]].forEach(([x,y,w,h])=>{cx.fillRect(x,y,w,h);cx.fillRect(x+w/2-2,y-5,4,5)});
+  cx.fillStyle='#e6c778';cx.fillRect(76,16,2,33);cx.fillRect(70,17,14,2);cx.fillStyle='#d6a94d';cx.beginPath();cx.moveTo(78,19);cx.lineTo(88,24);cx.lineTo(78,29);cx.fill();
+  const sun=cx.createRadialGradient(132,16,1,132,16,15);sun.addColorStop(0,'#fff3c4');sun.addColorStop(1,'#f6bb5a00');cx.fillStyle=sun;cx.fillRect(115,0,34,34);cx.fillStyle='#ffe4a3';cx.beginPath();cx.arc(132,16,5,0,Math.PI*2);cx.fill();
+  cx.fillStyle='#171629';cx.fillRect(0,58,160,14);cx.fillStyle='#b68b4b';cx.fillRect(0,58,160,1);
+ }else{
+  // World 2: the Violet Sovereign's shattered throne realm
+  cx.fillStyle='#170b2b';cx.beginPath();cx.moveTo(0,57);[[0,37],[13,28],[25,42],[42,22],[57,37],[77,14],[93,36],[112,19],[129,38],[146,24],[160,34],[160,60]].forEach(([x,y])=>cx.lineTo(x,y));cx.closePath();cx.fill();
+  // broken obsidian spires
+  cx.fillStyle='#080713';[[5,35,10,25],[26,31,8,29],[48,37,12,22],[101,32,10,28],[127,30,11,30],[148,36,8,24]].forEach(([x,y,w,h])=>{cx.fillRect(x,y,w,h);cx.beginPath();cx.moveTo(x-2,y);cx.lineTo(x+w/2,y-13);cx.lineTo(x+w+2,y);cx.fill()});
+  // chained eclipse and violet eye on the distant throne
+  cx.strokeStyle='#8b5cf6';cx.lineWidth=1;cx.beginPath();cx.arc(80,27,18,Math.PI*.12,Math.PI*.88);cx.stroke();cx.beginPath();cx.arc(80,27,18,Math.PI*1.12,Math.PI*1.88);cx.stroke();
+  cx.fillStyle='#e9d5ff';cx.shadowColor='#c026d3';cx.shadowBlur=12;cx.beginPath();cx.ellipse(80,27,10,5,0,0,Math.PI*2);cx.fill();cx.fillStyle='#16051f';cx.beginPath();cx.ellipse(80,27,2,5,0,0,Math.PI*2);cx.fill();cx.shadowBlur=0;
+  // four floating blade silhouettes
+  cx.strokeStyle='#c4b5fd';cx.lineWidth=2;[[24,17,-.7],[136,17,.7],[25,52,.7],[135,52,-.7]].forEach(([x,y,a])=>{cx.save();cx.translate(x,y);cx.rotate(a);cx.beginPath();cx.moveTo(0,-11);cx.lineTo(3,0);cx.lineTo(0,11);cx.lineTo(-3,0);cx.closePath();cx.fillStyle='#090713';cx.fill();cx.stroke();cx.restore()});
+  // chain links along the lower foreground
+  cx.strokeStyle='#82749d';cx.lineWidth=1;for(let i=0;i<8;i++){const x=i*22-5+Math.sin(fr/9+i)*1.5;cx.beginPath();cx.ellipse(x,57+Math.sin(i)*2,6,2,0,0,Math.PI*2);cx.stroke()}
+  cx.fillStyle='#1d0b35';cx.fillRect(0,62,160,10);cx.fillStyle='#a855f7';cx.fillRect(0,62,160,1);
+  // drifting violet sparks
+  for(let i=0;i<18;i++){const x=(i*29+fr*(.25+i%3*.1))%160,y=58-((fr*.42+i*13)%48);cx.fillStyle=i%2?'#d8b4fe':'#a855f7';cx.globalAlpha=.65;cx.fillRect(x,y,1,2)}cx.globalAlpha=1;
+ }
+}
+function spr(rows,x,y,p,s){rows.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!='0'&&p[c]){cx.fillStyle=p[c];cx.fillRect(x+i*s,y+j*s,s,s)}}))}
+function hashSeed(n){let x=(n|0)+0x9e3779b9;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return (x^(x>>>15))>>>0}
+function floorMonsterKey(){
+ if(!B)return 1;
+ if(B.m==='t')return (S.w===2?300:0)+(S.w===2?S.f2:S.fl);
+ if(B.m==='a')return 5000+(B.wv||1);
+ if(B.m==='d')return 7000+(B.rl||0);
+ return 9000+(B.d||0);
+}
+function drawPixelMonster(seed,x,y,scale){
+ const h=hashSeed(seed),w=15,rows=19,rand=(n)=>hashSeed(h+n*7919),world2=S.w===2;
+ const palettes=world2?[
+  ['#100b20','#57318b','#a855f7','#e9d5ff','#ff4de1'],['#101326','#315b85','#65c9ed','#d7f6ff','#9b6cff'],['#180d24','#6d285f','#ed5bb7','#ffd1f0','#ff8c42'],['#101b25','#256b67','#61d6b5','#d8fff0','#a5f34a']
+ ]:[
+  ['#18121b','#70402c','#c17a3b','#f0d29a','#ffec9e'],['#111827','#334b72','#7198c9','#dceaff','#ffcb72'],['#201321','#7c3048','#d65b6f','#ffd0a6','#ffe16b'],['#151b1b','#3c6651','#78a875','#e1f5c4','#e6d36e']
+ ];
+ const pal=palettes[h%palettes.length],bodyWidth=5+(rand(1)%3),head=3+(rand(2)%3),wing=rand(3)%4,horn=rand(4)%4;
+ const px=(gx,gy,c)=>{cx.fillStyle=c;cx.fillRect(x+gx*scale,y+gy*scale,scale,scale)};
+ // Shadow and tail vary by floor seed.
+ cx.fillStyle='#05040a88';cx.fillRect(x+3*scale,y+18*scale,10*scale,scale);
+ for(let i=0;i<4+(h%5);i++){let tx=2+i,ty=13+((rand(i+9)%4));px(tx,ty,pal[1]);}
+ // Wings: each floor gets a different silhouette and feather pattern.
+ if(wing!==0){for(let side of [-1,1]){for(let r=0;r<6+(wing%3);r++){let span=(6-r)+(rand(r+20)%3),base=7+r;for(let q=0;q<span;q++){let gx=side<0?Math.max(0,base-q):Math.min(w-1,base+q+2);if(gx<7||gx>7)px(gx,base,pal[(r+q)%3===0?3:1]);}}}}
+ // Legs and arms
+ for(let yy=13;yy<18;yy++){px(5,yy,pal[1]);px(9,yy,pal[1]);}
+ for(let yy=8;yy<13;yy++){px(3,yy,pal[1]);px(11,yy,pal[1]);}
+ // Torso silhouette
+ for(let yy=7;yy<15;yy++){let half=bodyWidth-(yy>12?1:0);for(let xx=7-half;xx<=7+half;xx++)px(xx,yy,(xx+yy+h)%7===0?pal[2]:pal[1]);}
+ // Head, crest and horns
+ for(let yy=3;yy<8;yy++)for(let xx=7-head;xx<=7+head;xx++)px(xx,yy,pal[2]);
+ for(let q=0;q<1+(horn%3);q++){px(5-q,2-q,pal[3]);px(9+q,2-q,pal[3]);}
+ px(5,5,pal[4]);px(9,5,pal[4]);
+ // Armor plates and unique floor markings
+ for(let q=0;q<3+(h%4);q++){let xx=4+(rand(q+60)%7),yy=8+(rand(q+80)%5);px(xx,yy,pal[3]);}
+ // Small weapon / elemental ornament differs by seed.
+ const ornament=rand(100)%4;for(let q=0;q<5;q++)px(12+q%2,7+q,pal[ornament+1]);
+ // Ground glow
+ cx.globalAlpha=.22;cx.fillStyle=pal[2];cx.fillRect(x+2*scale,y+19*scale,12*scale,scale);cx.globalAlpha=1;
+}
+function drawDragonOverlord(x,y,scale=2){
+ const p={1:'#160b20',2:'#7b2d37',3:'#d85b45',4:'#ffb15c',5:'#ffe6a0',6:'#2b163b'};
+ const px=(a,b,c)=>{cx.fillStyle=p[c];cx.fillRect(x+a*scale,y+b*scale,scale,scale)};
+ // Broad wings with a distinct draconic silhouette
+ for(let side of [-1,1])for(let r=0;r<10;r++){let span=10-r;for(let q=0;q<span;q++){let gx=side<0?Math.max(0,10-r-q):Math.min(21,11+r+q);px(gx,3+r,((r+q)%4===0)?4:1);}}
+ // Long tail, curled upward with a flame tip
+ for(let q=0;q<8;q++)px(4-q,17-Math.floor(q/2),q>5?4:2);px(0,12,5);px(1,11,4);
+ // Legs, torso, shoulders and arms
+ for(let yy=14;yy<23;yy++){px(8,yy,2);px(13,yy,2);}for(let yy=9;yy<17;yy++){px(6,yy,2);px(15,yy,2);}
+ for(let yy=7;yy<17;yy++)for(let xx=7;xx<=14;xx++)px(xx,yy,(xx+yy)%5===0?3:2);
+ // Chest plates
+ for(let q=0;q<4;q++){px(9+q,9+q,4);px(12-q,9+q,4);}
+ // Dragon head, muzzle, horns and blazing eyes
+ for(let yy=2;yy<8;yy++)for(let xx=8;xx<=14;xx++)px(xx,yy,3);
+ for(let q=0;q<4;q++){px(8-q,2-q,1);px(14+q,2-q,1);}px(14,6,4);px(15,7,5);px(11,5,5);
+ // Claws and flame crest
+ for(let q=0;q<4;q++){px(6,15+q,5);px(15,15+q,5);}for(let q=0;q<6;q++)px(10+q%2,0+q,4);
+ // Shoulder spikes
+ for(let q=0;q<4;q++){px(6-q,8+q,5);px(15+q,8+q,5);}
+}
+function drawEncounterMonster(x,y){
+ const seed=floorMonsterKey();
+ if(B.m==='t'&&S.w===1&&S.fl===100){drawDragonOverlord(x-14,y-14,2);return;}
+ if(B.m==='t'&&S.w===2&&S.f2===100){drawVioletBoss(x-4,y-4);return;}
+ if(B.m==='b'&&B.d===2){drawDragonOverlord(x-12,y-12,1.7);return;}
+ drawPixelMonster(seed,x,y,2);
+}
+function drawVioletBoss(x,y){cx.save();cx.translate(x,y);cx.shadowColor='#a855f7';cx.shadowBlur=8;cx.fillStyle='#090713';cx.strokeStyle='#c4b5fd';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(2,7);cx.lineTo(5,0);cx.lineTo(8,6);cx.lineTo(12,-3);cx.lineTo(15,6);cx.lineTo(19,0);cx.lineTo(22,7);cx.lineTo(21,19);cx.lineTo(16,24);cx.lineTo(8,24);cx.lineTo(3,19);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#c026d3';cx.beginPath();cx.ellipse(12,13,8,5,0,0,Math.PI*2);cx.fill();cx.fillStyle='#10051c';cx.beginPath();cx.ellipse(12,13,2,5,0,0,Math.PI*2);cx.fill();cx.strokeStyle='#8b5cf6';cx.lineWidth=1.6;[[1,9,-7,1],[23,9,7,1],[1,19,-7,5],[23,19,7,5]].forEach(([a,b,c,d])=>{cx.beginPath();cx.moveTo(a,b);cx.lineTo(c,d);cx.stroke()});cx.strokeStyle='#bba4e8';cx.lineWidth=1;for(let i=0;i<5;i++){cx.beginPath();cx.ellipse(4+i*5,27+Math.sin(i)*1.5,4,1.5,0,0,Math.PI*2);cx.stroke()}cx.shadowBlur=0;cx.restore()}
+setInterval(()=>{fr++;cx.clearRect(0,0,160,72);bg();
+if(B){B.u.forEach((u,i)=>{if(u.h<=0)return;const bx=6+i*17+(lunge>0&&u.ro!='H'?lunge*3:0),by=46-Math.round(Math.sin((fr+i*3)/3)*1.5);spr(BD,bx,by,Object.assign({3:RC[u.ro]},BP),1);
+cx.fillStyle='#d8d8e8';if(u.ro=='D')cx.fillRect(bx+9,by+1,1,7);if(u.ro=='T'){cx.fillStyle=RC.T;cx.fillRect(bx-2,by+4,3,5)}if(u.ro=='H'){cx.fillStyle='#3fa05a';cx.fillRect(bx+3,by-4,2,1);cx.fillRect(bx+3,by-5,1,3)}if(u.ro=='S'){cx.fillStyle='#e0b030';cx.fillRect(bx+9,by-2,1,9);cx.fillRect(bx+10,by-2,4,3)}});
+const bob=Math.round(Math.sin(fr/5)*1.2),sx=(B.m=='b'?112:116)+(hit>0?(fr%2?2:-2):0);drawEncounterMonster(sx,18+bob)}
+fx=fx.filter(f=>f.l>0);fx.forEach(f=>{f.l--;f.y-=.7;cx.fillStyle=f.c;cx.font='8px monospace';cx.fillText(f.t,f.x,f.y)});if(hit>0)hit--;if(lunge>0)lunge--},70);
+let last=Date.now(),n=0;setInterval(()=>{const now=Date.now(),dt=(now-last)/1000;last=now;Object.values(S.cards).forEach(c=>{const g=inc(c)*dt;c.g+=g;S.money+=g});n++;hud();if(n%10==0){rnd();rec();lite();try{localStorage.setItem('torre3',JSON.stringify(S))}catch(e){}}},100);startT();draw();
+</script></body></html>
